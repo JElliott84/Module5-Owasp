@@ -1,0 +1,23 @@
+#Insecure Design
+# By design, this snippet would allow an attacker to reset any user's password without proper authentication or verification.
+#  There is no check to ensure that the person requesting the password reset is the legitimate owner of the email address. 
+# This could lead to unauthorized access to user accounts.
+
+
+#adding a password makes this that much more secure 
+
+@app.route('/reset-password', methods=['POST'])
+def reset_password():
+    email = request.form['email']
+    #add current password to verify user identity
+    current_password = request.form['current_password']
+    new_password = request.form['new_password']
+    user = User.query.filter_by(email=email).first()
+
+    #this will give a check on if the password is correct for the user, if not it will return an error message.
+    if not user or user.password != current_password:
+        return 'Invalid email or password', 400
+
+    user.password = new_password
+    db.session.commit()
+    return 'Password reset'

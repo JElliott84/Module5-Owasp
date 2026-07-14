@@ -1,0 +1,16 @@
+// This Java code is vulnerable to SQL injection attacks 
+// because it concatenates user input directly into the SQL query string. 
+// An attacker ccan simply put in 1' OR '1'='1' to bypass authentication and gain access to the system.
+
+String username = request.getParameter("username");
+
+// We need to use prepared statements to prevent SQL injection attacks.
+
+String query = "SELECT * FROM users WHERE username = ?";
+
+// Use a prepared statement to safely insert the user input into the query
+PreparedStatement stmt = connection.prepareStatement(query);
+
+// Set the value of the parameter in the prepared statement
+stmt.setString(1, username);
+ResultSet rs = stmt.executeQuery();

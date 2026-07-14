@@ -1,0 +1,14 @@
+//server side request forgery
+//to allow something like this, we would need the ask to only allow trusted sites to be requested, and not allow any arbitrary URL 
+// to be requested.
+
+
+url = input("Enter URL: ")
+
+//Here we would need to validate the URL to ensure it is a trusted site, and not allow any arbitrary URL to be requested.
+if url.startswith("https://trustedsite.com"):
+    response = requests.get(url)
+    print(response.text)
+else:
+    print("Invalid URL. Only trusted sites are allowed.")
+

@@ -1,0 +1,20 @@
+// Broken Access Control with fix
+
+//The flaw is located in the code in that any person or user to request any users profile 
+//by changing the userID. By adding a verification feature, it will stop the initial 
+//loading of the user from being able to change the userID to access another user's profile.
+
+function userVerify(req, res, next) {
+    if (req.user.id !== req.params.userId) {
+        return res.status(403).send("Access denied");
+    }
+
+    next();
+}
+
+app.get('/profile/:userId', userVerify, (req, res) => {
+    User.findById(req.params.userId, (err, user) => {
+        if (err) return res.status(500).send(err);
+        res.json(user);
+    });
+});

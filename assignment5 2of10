@@ -1,0 +1,16 @@
+# Broken Access Control 
+# In this case, the python coding is vulnerable to broken access control because it allows any user to access any other user's account 
+# information by changing the user_id in the URL. 
+# This means that an attacker could access sensitive information of other users without proper authorization.
+
+
+
+@app.route('/account/<user_id>')
+
+def get_account(user_id):
+    #We will add a verification feature to the code to make it a simple check of the user.
+    if current_user.id != user_id:
+        return jsonify({"error": "Access denied"}), 403
+    
+    user = db.query(User).filter_by(id=user_id).first()
+    return jsonify(user.to_dict())

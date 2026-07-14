@@ -1,0 +1,11 @@
+// Cryptography function to hash a password using MD5
+// The MD5 hash is something that is not recommended for secure password storage. 
+//The correct code, or a diffferent hashing algorithm, should be used in production systems.
+
+public String hashPassword(String password) throws NoSuchAlgorithmException {
+    // We can replace the MD5 and make it more secure by using SHA-256.
+    MessageDigest md = MessageDigest.getInstance("SHA-256");
+    md.update(password.getBytes());
+    byte[] digest = md.digest();
+    return DatatypeConverter.printHexBinary(digest);
+}

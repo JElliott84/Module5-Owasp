@@ -1,0 +1,17 @@
+//Injection Coding
+//This code in javascript allows the user to input from the query
+//
+
+
+app.get('/user', (req, res) => {
+    //adding this makes it a string, preventing any potential NoSQL injection attacks that could occur if the input is not 
+    // properly sanitized or validated.
+    const username = String(req.query.username);
+    // Directly trusting query parameters can lead to NoSQL injection
+    //Also limits the use of the query to only the username parameter, which can help prevent attackers from injecting malicious code into 
+    // other parts of the query.
+    db.collection('users').findOne({ username: username}, (err, user) => {
+        if (err) throw err;
+        res.json(user);
+    });
+});

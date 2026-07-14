@@ -1,0 +1,16 @@
+
+//Software and Data Integrity
+
+//using a CDN to load a library can introduce security risks if the library is compromised or if the connection is not secure. 
+//It is important to ensure that the CDN is trusted and that the connection is over HTTPS to prevent man-in-the-middle attacks.
+
+<script 
+    src="https://cdn.example.com/lib.js"
+
+//replacing the integriy attribute with a valid hash value for the library being loaded can help ensure that the library has not been 
+//tampered with and is safe to use.
+
+    integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/ux0x4f5r5j5l5j5l5j5l5j5l5j5l5j"
+    crossorigin="anonymous"
+
+></script>

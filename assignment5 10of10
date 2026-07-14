@@ -1,0 +1,15 @@
+//ID and Authentication
+
+//This compares the entered password with the stored password for the user. 
+// If they match, the user is authenticated and granted access to the system.
+
+//To correct this, you should use a secure password hashing algorithm (like bcrypt) to store and compare passwords.
+//Or just add hashing to the password before storing it in the database and when comparing it during login.
+
+const Password = "userInputPassword";
+const inputPassword = hashPassword(Password);
+
+
+if (inputPassword.equals(user.getPassword())) { 
+    // Login success
+}

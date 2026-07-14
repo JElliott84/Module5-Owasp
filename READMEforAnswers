@@ -1,0 +1,70 @@
+Below are the answers for each OWASP issue: 
+
+1 of 10
+Broken Access Control with fix
+
+The flaw is located in the code in that any person or user to request any users profile 
+by changing the userID. By adding a verification feature, it will stop the initial 
+loading of the user from being able to change the userID to access another user's profile.
+
+2 of 10
+Broken Access Control 
+In this case, the python coding is vulnerable to broken access control because it allows any user to access any other user's account 
+information by changing the user_id in the URL. 
+This means that an attacker could access sensitive information of other users without proper authorization.
+Adding a verification feature to the code to make it check secures it. 
+
+3 of 10 
+Cryptography function to hash a password using MD5
+The MD5 hash is something that is not recommended for secure password storage. 
+The correct code, or a diffferent hashing algorithm, should be used in production systems.
+In the code, we would modify it to SHA 256 or even something more robust. 
+
+4 of 10 
+Cryptography function to hash a password using SHA-1
+This has a simple password hashing function that uses SHA-1 to hash the password.
+Instead, we can use the hashlib library in Python to hash thhe password. 
+In the code, we use the recommended PBKDF2 algorithm to hash the password with a salt. 
+it also generates a random salt for each password to make it more secure and performs 100,000 iterations of the 
+hashing function to make it more resistant to brute-force attacks.
+
+5 of 10 
+This Java code is vulnerable to SQL injection attacks 
+because it concatenates user input directly into the SQL query string. 
+An attacker ccan simply put in 1' OR '1'='1' to bypass authentication and gain access to the system.
+Using a prepared statement within the coding allows the user to insert an input into the query 
+
+6 of 10
+As it stands, a user can inject a code from the inpur of the query. 
+In order to prevent it, we would move to making it a string, preventing the attack through the input. We also can add parameters and code to 
+ensure that the use of the query is only the user name, which would prevent spreading 
+
+7 of 10
+Insecure Design
+By design, this snippet would allow an attacker to reset any user's password without proper authentication or verification.
+There is no check to ensure that the person requesting the password reset is the legitimate owner of the email address. 
+This could lead to unauthorized access to user accounts.
+adding a password makes this that much more secure 
+
+8 of 10
+Software and Data Integrity
+Using a CDN to load a library can introduce security risks if the library is compromised or if the connection is not secure. 
+It is important to ensure that the CDN is trusted and that the connection is over HTTPS to prevent man-in-the-middle attacks. replacing the
+integriy attribute with a valid hash value for the library being loaded can help ensure that the library has not been 
+tampered with and is safe to use.
+
+9 of 10 
+server side request forgery
+To allow something like this, we would need the ask to only allow trusted sites to be requested, and not allow any arbitrary URL 
+to be requested. By rubnning the input through validation on a url.startwith, it would not allow anything not trusted to go by. 
+
+10 of 10
+ID and Authentication
+
+This compares the entered password with the stored password for the user. 
+If they match, the user is authenticated and granted access to the system.
+To correct this, you should use a secure password hashing algorithm (like bcrypt) to store and compare passwords.
+Or just add hashing to the password before storing it in the database and when comparing it during login.
+
+
+
